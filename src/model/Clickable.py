@@ -3,29 +3,14 @@ import cv2
 import numpy as np
 import pyautogui
 
-class Coordinates():
-    def __init__(self, xCoord, yCoord):
-        self.x = xCoord
-        self.y = yCoord
-
-    def getX(self):
-        return self.x
-
-    def getY(self):
-        return self.y
-
-    def setX(self, x):
-        self.x = x
-
-    def setY(self, y):
-        self.y = y
+from src.model.Coordinate import Coordinate
 
 class Clickable:
-    def __init__(self, name, fileName, xCoord, yCoord, matchThreshold):
+    def __init__(self, name, fileName, x, y, matchThreshold):
         self.name = name
         self.fileName = fileName
         self.path = f"resources/static/{self.fileName}"
-        self.coordinates = Coordinates(xCoord, yCoord)
+        self.coordinates = Coordinate(x, y)
         self.matchThreshold = matchThreshold
 
 
@@ -68,11 +53,10 @@ class Clickable:
                 pts = np.float32([[0, 0], [0, h - 1], [w - 1, h - 1], [w - 1, 0]]).reshape(-1, 1, 2)
                 dst = cv2.perspectiveTransform(pts, M)
                 merkez = np.mean(dst, axis=0)[0]
-                print(f"{self.name} found.")
+                #print(f"{self.name} found.")
                 self.coordinates.setX(merkez[0])
                 self.coordinates.setY(merkez[1])
                 return True
-
         return False
 
     def click(self):
